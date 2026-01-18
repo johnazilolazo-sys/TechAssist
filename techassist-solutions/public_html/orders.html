@@ -1,0 +1,229 @@
+<!-- orders.html - Enhanced -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order History | TechAssist Solutions</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+  .orders-page {
+    background: #f5f5f5;
+    min-height: 100vh;
+    padding: 40px 0;
+  }
+  .order-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin: 20px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  }
+  .order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e0e0e0;
+    margin-bottom: 20px;
+  }
+  .order-status {
+    background: #4caf50;
+color: white;
+padding: 5px 15px;
+border-radius: 15px;
+font-size: 13px;
+}
+.order-item {
+display: flex;
+justify-content: space-between;
+padding: 15px 0;
+border-bottom: 1px solid #f0f0f0;
+}
+.order-total {
+font-size: 20px;
+font-weight: 700;
+color: #6a2dbd;
+text-align: right;
+margin-top: 15px;
+}
+.empty-state {
+text-align: center;
+padding: 80px 20px;
+}
+.empty-state img {
+width: 200px;
+opacity: 0.3;
+margin-bottom: 30px;
+}
+</style>
+</head>
+<body>
+<!-- ================= TOP BAR ================= -->
+<header class="topbar">
+  <div class="container d-flex align-items-center justify-content-between">
+    <div class="logo">
+      <a href="index.html">
+        <img src="assets/images/logo.png" alt="TechAssist Solutions">
+      </a>
+    </div>
+    <div class="search-bar">
+      <form onsubmit="searchProducts(event)">
+        <input type="text" id="searchInput" placeholder="Search for products...">
+      </form>
+    </div>
+    <div class="top-icons"></div>
+  </div>
+</header>
+<!-- ================= NAV MENU ================= -->
+<nav class="main-nav">
+  <div class="container">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="products.html?category=Desktops">Desktop</a></li>
+      <li><a href="products.html?category=Laptops">Laptop</a></li>
+      <li><a href="build-pc.html">Build a PC</a></li>
+      <li><a href="tech-fix.html">TechAssist Fix</a></li>
+      <li><a href="rewards.html">Rewards</a></li>
+      <li><a href="brands.html">Brands</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- ================= ORDERS PAGE ================= -->
+<section class="orders-page">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1>Order History</h1>
+      <button class="btn btn-primary" onclick="location.href='products.html'">Continue Shopping</button>
+    </div>
+<div id="ordersList">
+  <!-- Orders will be rendered here -->
+</div>
+
+<div id="emptyOrders" class="empty-state" style="display: none;">
+  <div style="font-size: 80px;">📦</div>
+  <h3>No orders yet</h3>
+  <p class="text-muted">Start shopping to see your orders here!</p>
+  <button class="btn btn-primary mt-3" onclick="location.href='products.html'">Browse Products</button>
+</div>
+  </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+<script>
+function renderOrders() {
+  const user = currentUser();
+  if (!user) {
+    document.getElementById('ordersList').innerHTML = `
+      <div class="order-card text-center">
+        <h4>Please login to view your orders</h4>
+        <button class="btn btn-primary mt-3" onclick="location.href='index.html'">Login</button>
+      </div>
+    `;
+    return;
+  }
+  
+  const orders = JSON.parse(localStorage.getItem('orders')) || [];
+  const ordersList = document.getElementById('ordersList');
+  const emptyOrders = document.getElementById('emptyOrders');
+  
+  if (orders.length === 0) {
+    ordersList.style.display = 'none';
+    emptyOrders.style.display = 'block';
+    return;
+  }
+  
+  ordersList.innerHTML = '';
+  
+  orders.reverse().forEach((order, index) => {
+    const orderCard = document.createElement('div');
+    orderCard.className = 'order-card';
+    
+    const orderDate = new Date(order.date);
+    const formattedDate = orderDate.toLocaleDateString('en-US', { 
+      year: 'numeric', 
+      month: 'long', 
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+    
+    let itemsHTML = '';
+    let total = 0;
+    
+    order.items.forEach(item => {
+      const p = products.find(prod => prod.id === (item.id || item));
+      if (p) {
+        const qty = item.quantity || 1;
+        const itemTotal = p.price * qty;
+        total += itemTotal;
+        itemsHTML += `
+          <div class="order-item">
+            <div>
+              <strong>${p.name}</strong>
+              <div class="text-muted small">Quantity: ${qty}</div>
+            </div>
+            <div class="text-end">
+              ₱${itemTotal.toLocaleString()}
+            </div>
+          </div>
+        `;
+      }
+    });
+    
+    if (order.note) {
+      itemsHTML += `
+        <div class="mt-3">
+          <small class="text-muted"><strong>Order Note:</strong> ${order.note}</small>
+        </div>
+      `;
+    }
+    
+    orderCard.innerHTML = `
+      <div class="order-header">
+        <div>
+          <h5 class="mb-1">Order #${String(orders.length - index).padStart(4, '0')}</h5>
+          <small class="text-muted">${formattedDate}</small>
+        </div>
+        <span class="order-status">Completed</span>
+      </div>
+      
+      ${itemsHTML}
+      
+      <div class="order-total">
+        Total: ₱${(order.total || total).toLocaleString()}
+      </div>
+    `;
+    
+    ordersList.appendChild(orderCard);
+  });
+}
+
+function searchProducts(event) {
+  event.preventDefault();
+  const query = document.getElementById('searchInput').value;
+  location.href = `products.html?search=${query}`;
+}
+
+// Initialize
+const user = currentUser();
+const topIcons = document.querySelector('.top-icons');
+if (user) {
+  topIcons.innerHTML = `<span>${user.name}</span> <span onclick="logout()" style="cursor:pointer">Logout</span> <span onclick="location.href='cart.html';" style="cursor:pointer">🛒 <small id="cart-count">0</small></span>`;
+} else {
+  topIcons.innerHTML = `<span onclick="location.href='index.html'" style="cursor:pointer">Login</span> / <span onclick="location.href='index.html'" style="cursor:pointer">Sign up</span> <span onclick="location.href='cart.html';" style="cursor:pointer">🛒 <small id="cart-count">0</small></span>`;
+}
+
+updateCartCount();
+renderOrders();
+</script>
+</body>
+</html>
+````

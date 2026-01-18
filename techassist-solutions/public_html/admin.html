@@ -1,0 +1,23 @@
+<!-- admin.html -->
+<!DOCTYPE html>
+<html>
+<head><title>Admin</title></head>
+<body>
+
+<h1>Admin Dashboard</h1>
+<div id="users"></div>
+
+<script src="js/auth.js"></script>
+<script>
+const user = currentUser();
+if (!user || user.role !== 'admin') {
+  document.body.innerHTML = '<h1>Access Denied</h1>';
+} else {
+  const u=JSON.parse(localStorage.getItem("users"))||[];
+  document.getElementById("users").innerHTML=u.map(x=>`<p>${x.email}</p>`).join("");
+}
+// Sample admin: Run once in console: signup('Admin', 'admin@example.com', 'password'); then edit role to "admin" in localStorage.
+</script>
+
+</body>
+</html>

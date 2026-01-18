@@ -1,0 +1,300 @@
+<!-- rewards.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rewards | TechAssist Solutions</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+  .rewards-hero {
+    background: linear-gradient(135deg, #ffd740, #ffc107);
+    padding: 80px 0;
+    text-align: center;
+  }
+  .points-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    margin: -50px auto 50px;
+    max-width: 600px;
+  }
+  .points-display {
+    font-size: 72px;
+    font-weight: 700;
+    color: #6a2dbd;
+  }
+  .reward-item {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin: 15px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    transition: .2s;
+  }
+  .reward-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+  }
+  .tier-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: 600;
+    margin: 10px 5px;
+  }
+  .tier-bronze { background: #cd7f32; color: white; }
+  .tier-silver { background: #c0c0c0; color: #333; }
+  .tier-gold { background: #ffd700; color: #333; }
+  .tier-platinum { background: #e5e4e2; color: #333; }
+</style>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar">
+  <div class="container d-flex align-items-center justify-content-between">
+    <div class="logo">
+      <a href="index.html">
+        <img src="assets/images/logo.png" alt="TechAssist Solutions">
+      </a>
+    </div>
+    <div class="search-bar">
+      <form onsubmit="searchProducts(event)">
+        <input type="text" id="searchInput" placeholder="Search for products...">
+      </form>
+    </div>
+    <div class="top-icons"></div>
+  </div>
+</header>
+
+<!-- ================= NAV MENU ================= -->
+<nav class="main-nav">
+  <div class="container">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="products.html?category=Desktops">Desktop</a></li>
+      <li><a href="products.html?category=Laptops">Laptop</a></li>
+      <li><a href="build-pc.html">Build a PC</a></li>
+      <li><a href="tech-fix.html">TechAssist Fix</a></li>
+      <li class="highlight"><a href="rewards.html">Rewards</a></li>
+      <li><a href="brands.html">Brands</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="rewards-hero">
+  <div class="container">
+    <h1 class="display-4 fw-bold">TECHASSIST REWARDS</h1>
+    <p class="lead">Earn points with every purchase and unlock exclusive benefits</p>
+  </div>
+</section>
+
+<!-- ================= POINTS CARD ================= -->
+<div class="container">
+  <div class="points-card text-center">
+    <h5 class="text-muted mb-3">Your Points Balance</h5>
+    <div class="points-display" id="userPoints">0</div>
+    <p class="text-muted mt-2">Points</p>
+    <div class="mt-4">
+      <span class="tier-badge" id="userTier">Bronze Member</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= REWARDS CATALOG ================= -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">Redeem Your Points</h2>
+    <div id="rewardsList">
+      <!-- Rewards will be rendered here -->
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="text-center mb-5">How It Works</h2>
+    <div class="row text-center">
+      <div class="col-md-3">
+        <div class="mb-3" style="font-size: 48px;">🛒</div>
+        <h5>Shop</h5>
+        <p>Make purchases at TechAssist Solutions</p>
+      </div>
+      <div class="col-md-3">
+        <div class="mb-3" style="font-size: 48px;">⭐</div>
+        <h5>Earn Points</h5>
+        <p>Get 1 point for every ₱100 spent</p>
+      </div>
+      <div class="col-md-3">
+        <div class="mb-3" style="font-size: 48px;">🎁</div>
+        <h5>Redeem Rewards</h5>
+        <p>Use points for discounts and perks</p>
+      </div>
+      <div class="col-md-3">
+        <div class="mb-3" style="font-size: 48px;">🏆</div>
+        <h5>Level Up</h5>
+        <p>Unlock higher tiers for better benefits</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MEMBERSHIP TIERS ================= -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">Membership Tiers</h2>
+    <div class="row">
+      <div class="col-md-3 text-center">
+        <span class="tier-badge tier-bronze">Bronze</span>
+        <p class="mt-3">0-999 points<br>5% discount on repairs</p>
+      </div>
+      <div class="col-md-3 text-center">
+        <span class="tier-badge tier-silver">Silver</span>
+        <p class="mt-3">1000-2999 points<br>10% discount on repairs</p>
+      </div>
+      <div class="col-md-3 text-center">
+        <span class="tier-badge tier-gold">Gold</span>
+        <p class="mt-3">3000-5999 points<br>15% discount + Priority support</p>
+      </div>
+      <div class="col-md-3 text-center">
+        <span class="tier-badge tier-platinum">Platinum</span>
+        <p class="mt-3">6000+ points<br>20% discount + VIP perks</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+
+<script>
+const rewards = [
+  { id: 1, name: '₱100 Discount Voucher', points: 500, desc: 'Save ₱100 on your next purchase' },
+  { id: 2, name: '₱250 Discount Voucher', points: 1200, desc: 'Save ₱250 on your next purchase' },
+  { id: 3, name: '₱500 Discount Voucher', points: 2300, desc: 'Save ₱500 on your next purchase' },
+  { id: 4, name: 'Free PC Cleaning Service', points: 800, desc: 'Professional PC cleaning worth ₱500' },
+  { id: 5, name: 'Free Gaming Mouse', points: 1500, desc: 'Premium gaming mouse worth ₱1,200' },
+  { id: 6, name: 'Priority Tech Support (1 Month)', points: 1000, desc: 'Skip the queue for tech support' }
+];
+
+function getUserPoints() {
+  const user = currentUser();
+  if (!user) return 0;
+  return user.points || 0;
+}
+
+function getTier(points) {
+  if (points >= 6000) return 'Platinum Member';
+  if (points >= 3000) return 'Gold Member';
+  if (points >= 1000) return 'Silver Member';
+  return 'Bronze Member';
+}
+
+function renderRewards() {
+  const userPoints = getUserPoints();
+  const list = document.getElementById('rewardsList');
+  
+  rewards.forEach(reward => {
+    const canRedeem = userPoints >= reward.points;
+    const item = document.createElement('div');
+    item.className = 'reward-item';
+    item.innerHTML = `
+      <div>
+        <h5>${reward.name}</h5>
+        <p class="text-muted mb-0">${reward.desc}</p>
+      </div>
+      <div class="text-end">
+        <div class="mb-2"><strong>${reward.points}</strong> points</div>
+        <button class="btn btn-sm ${canRedeem ? 'btn-primary' : 'btn-secondary'}" 
+                ${canRedeem ? `onclick="redeemReward(${reward.id})"` : 'disabled'}>
+          ${canRedeem ? 'Redeem' : 'Not enough points'}
+        </button>
+      </div>
+    `;
+    list.appendChild(item);
+  });
+}
+
+function redeemReward(id) {
+  const user = currentUser();
+  if (!user) {
+    alert('Please login to redeem rewards');
+    location.href = 'index.html';
+    return;
+  }
+  
+  const reward = rewards.find(r => r.id === id);
+  const userPoints = getUserPoints();
+  
+  if (userPoints < reward.points) {
+    alert('Not enough points!');
+    return;
+  }
+  
+  if (confirm(`Redeem ${reward.name} for ${reward.points} points?`)) {
+    user.points = userPoints - reward.points;
+    
+    // Update current user
+    localStorage.setItem('currentUser', JSON.stringify(user));
+    
+    // Update users array
+    const users = JSON.parse(localStorage.getItem('users')) || [];
+    const userIndex = users.findIndex(u => u.email === user.email);
+    if (userIndex !== -1) {
+      users[userIndex] = user;
+      localStorage.setItem('users', JSON.stringify(users));
+    }
+    
+    const redemptions = JSON.parse(localStorage.getItem('redemptions')) || [];
+    redemptions.push({
+      reward: reward.name,
+      points: reward.points,
+      date: new Date().toString()
+    });
+    localStorage.setItem('redemptions', JSON.stringify(redemptions));
+    
+    alert('Reward redeemed successfully!');
+    location.reload();
+  }
+}
+
+function searchProducts(event) {
+  event.preventDefault();
+  const query = document.getElementById('searchInput').value;
+  location.href = `products.html?search=${query}`;
+}
+
+// Initialize
+const user = currentUser();
+const topIcons = document.querySelector('.top-icons');
+if (user) {
+  const points = getUserPoints();
+  document.getElementById('userPoints').textContent = points;
+  document.getElementById('userTier').textContent = getTier(points);
+  topIcons.innerHTML = `<span>${user.name}</span> <span onclick="logout()" style="cursor:pointer">Logout</span> <span onclick="location.href='cart.html';" style="cursor:pointer">🛒 <small id="cart-count">0</small></span>`;
+} else {
+  document.querySelector('.points-card').innerHTML = `
+    <h5>Login to see your rewards</h5
+    <p>Start earning points with every purchase!</p>
+<button class="btn btn-primary mt-3" onclick="location.href='index.html'">Login / Sign Up</button>
+;   topIcons.innerHTML = <span onclick="location.href='index.html'" style="cursor:pointer">Login</span> / <span onclick="location.href='index.html'" style="cursor:pointer">Sign up</span> <span onclick="location.href='cart.html';" style="cursor:pointer">🛒 <small id="cart-count">0</small></span>`;
+}
+updateCartCount();
+renderRewards();
+</script>
+</body>
+</html>
+````

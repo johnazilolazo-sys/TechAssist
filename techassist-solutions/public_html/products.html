@@ -1,0 +1,96 @@
+
+<!-- products.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products | TechAssist Solutions</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">TechAssist Solutions</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="products.html">Products</a></li>
+      </ul>
+
+      <form class="d-flex me-3" onsubmit="applyFilters(); return false;">
+        <input class="form-control form-control-sm me-2" id="searchInput" placeholder="Search products">
+        <button class="btn btn-sm btn-danger" type="submit">Search</button>
+      </form>
+
+      <span class="text-white small" onclick="location.href='cart.html';">
+        Cart (<span id="cart-count">0</span>)
+      </span>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= FILTER BAR ================= -->
+<section class="container my-4">
+  <div class="row g-2">
+    <div class="col-md-3">
+      <select class="form-select form-select-sm" id="categorySelect" onchange="applyFilters()">
+        <option>All Categories</option>
+        <option>Processors</option>
+        <option>Graphics Cards</option>
+        <option>Peripherals</option>
+        <option>Desktops</option>
+        <option>Laptops</option>
+        <!-- Add more as needed -->
+      </select>
+    </div>
+    <div class="col-md-2">
+      <input type="number" class="form-control form-control-sm" id="minPrice" placeholder="Min ₱" onchange="applyFilters()">
+    </div>
+    <div class="col-md-2">
+      <input type="number" class="form-control form-control-sm" id="maxPrice" placeholder="Max ₱" onchange="applyFilters()">
+    </div>
+    <div class="col-md-3">
+      <select class="form-select form-select-sm" id="sortSelect" onchange="applyFilters()">
+        <option>Sort</option>
+        <option>Price: Low to High</option>
+        <option>Price: High to Low</option>
+        <option>A-Z</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Dynamic Products -->
+  <div class="row g-3 mt-4" id="productList"></div>
+</section>
+
+<!-- Product Modal (same as index.html) -->
+<div id="productModal" class="modal" onclick="if(event.target === this) closeModal();">
+  <div class="modal-content">
+    <span onclick="closeModal()">×</span>
+    <img id="modalImg" alt="Product Image">
+    <h2 id="modalName"></h2>
+    <p id="modalDesc"></p>
+    <p id="modalPrice"></p>
+    <button onclick="modalAddToCart()">Add to Cart</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/products.js"></script>
+<script>updateCartCount();</script> <!-- Renders products via window.load in products.js -->
+</body>
+</html>

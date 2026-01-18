@@ -1,0 +1,454 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechAssist Solutions</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+/* Enhanced Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 5% auto;
+  padding: 0;
+  border: none;
+  width: 90%;
+  max-width: 480px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.modal-header {
+  padding: 40px 40px 30px;
+  text-align: center;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.modal-header h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.modal-header p {
+  color: #666;
+  font-size: 14px;
+  margin: 0;
+}
+
+.modal-body {
+  padding: 30px 40px 40px;
+}
+
+.modal-close {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  font-size: 28px;
+  font-weight: 300;
+  color: #999;
+  cursor: pointer;
+  background: none;
+  border: none;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: .2s;
+}
+
+.modal-close:hover {
+  background: #f0f0f0;
+  color: #333;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 15px 20px;
+  border: 2px solid #e0e0e0;
+  border-radius: 25px;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #ffd740;
+}
+
+.btn-login {
+  width: 100%;
+  padding: 15px;
+  background: #ffd740;
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: .2s;
+  margin-top: 10px;
+}
+
+.btn-login:hover {
+  background: #ffc107;
+}
+
+.modal-footer {
+  text-align: center;
+  padding: 20px 40px 30px;
+}
+
+.modal-footer a {
+  color: #6a2dbd;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.modal-footer a:hover {
+  text-decoration: underline;
+}
+
+.divider {
+  text-align: center;
+  margin: 25px 0;
+  position: relative;
+}
+
+.divider::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1px;
+  background: #e0e0e0;
+}
+
+.divider span {
+  background: white;
+  padding: 0 15px;
+  position: relative;
+  color: #999;
+  font-size: 13px;
+}
+
+.social-login {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-social {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: .2s;
+}
+
+.btn-facebook {
+  background: #3b5998;
+  color: white;
+}
+
+.btn-facebook:hover {
+  background: #2d4373;
+}
+
+.btn-google {
+  background: #db4437;
+  color: white;
+}
+
+.btn-google:hover {
+  background: #c23321;
+}
+
+.policy-check {
+  font-size: 12px;
+  color: #666;
+  margin-top: 15px;
+}
+
+.policy-check input {
+  margin-right: 8px;
+}
+
+.policy-check a {
+  color: #6a2dbd;
+}
+</style>
+
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar">
+  <div class="container d-flex align-items-center justify-content-between">
+    <div class="logo">
+      <img src="assets/images/logo.png" alt="TechAssist Solutions">
+    </div>
+
+    <div class="search-bar">
+      <form onsubmit="searchProducts(event)">
+        <input type="text" id="searchInput" placeholder="Search for products...">
+      </form>
+    </div>
+
+    <div class="top-icons">
+      <!-- Dynamically rendered by JS -->
+    </div>
+  </div>
+</header>
+
+<!-- ================= NAV MENU ================= -->
+<nav class="main-nav">
+  <div class="container">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="products.html?category=Desktops">Desktop</a></li>
+      <li><a href="products.html?category=Laptops">Laptop</a></li>
+      <li><a href="build-pc.html">Build a PC</a></li>
+      <li class="highlight"><a href="tech-fix.html">TechAssist Fix</a></li>
+      <li><a href="rewards.html">Rewards</a></li>
+      <li><a href="brands.html">Brands</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= HERO SLIDER ================= -->
+<section class="hero">
+  <div class="container hero-content">
+    <div class="hero-text">
+      <h1>WHAT IS POWERED BY TECHASSIST?</h1>
+      <p>
+        TechAssist Solutions delivers expertly built PCs using premium,
+        reliable components for performance you can trust.
+      </p>
+    </div>
+
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=1400" alt="Gaming Setup">
+    </div>
+  </div>
+</section>
+
+<!-- ================= CATEGORY ICONS ================= -->
+<section class="categories">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-6 col-md-3 col-lg category-box" onclick="location.href='products.html?category=Processors';">Processor</div>
+      <div class="col-6 col-md-3 col-lg category-box" onclick="location.href='products.html?category=Motherboards';">Motherboard</div>
+      <div class="col-6 col-md-3 col-lg category-box" onclick="location.href='products.html?category=Graphics Cards';">Graphics Card</div>
+      <div class="col-6 col-md-3 col-lg category-box" onclick="location.href='products.html?category=Memory';">Memory</div>
+      <div class="col-6 col-md-3 col-lg category-box" onclick="location.href='products.html?category=SSD';">SSD</div>
+      <div class="col-6 col-md-3 col-lg category-box" onclick="location.href='products.html?category=Power Supplies';">Power Supply</div>
+      <div class="col-6 col-md-3 col-lg category-box" onclick="location.href='products.html?category=PC Cases';">PC Case</div>
+      <div class="col-6 col-md-3 col-lg category-box" onclick="location.href='products.html?category=Laptops';">Laptops</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DESKTOPS SECTION ================= -->
+<section class="product-section">
+  <div class="container">
+    <div class="section-header">
+      <h3>DESKTOPS</h3>
+      <span onclick="location.href='products.html?category=Desktops';">See more</span>
+    </div>
+
+    <div class="row g-4" id="desktops-list"></div>
+  </div>
+</section>
+
+<!-- ================= LAPTOPS SECTION ================= -->
+<section class="product-section dark">
+  <div class="container">
+    <div class="section-header">
+      <h3>LAPTOPS</h3>
+      <span onclick="location.href='products.html?category=Laptops';">See more</span>
+    </div>
+
+    <div class="row g-4" id="laptops-list"></div>
+  </div>
+</section>
+
+<!-- Product Modal -->
+<div id="productModal" class="modal" onclick="if(event.target === this) closeModal();">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal()">×</span>
+    <img id="modalImg" alt="Product Image" style="width: 100%; border-radius: 10px 10px 0 0;">
+    <div style="padding: 20px;">
+      <h2 id="modalName"></h2>
+      <p id="modalDesc"></p>
+      <p id="modalPrice" style="font-size: 24px; font-weight: 700; color: #6a2dbd;"></p>
+      <button class="btn-login" onclick="modalAddToCart()">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<!-- Login Modal -->
+<div id="loginModal" class="modal" onclick="if(event.target === this) closeLoginModal();">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeLoginModal()">×</button>
+    <div class="modal-header">
+      <h2>Login</h2>
+      <p>Welcome back! Sign in to your account</p>
+    </div>
+    <div class="modal-body">
+      <form onsubmit="login(event)">
+        <div class="form-group">
+          <input id="loginEmail" type="email" placeholder="Email Address" required>
+        </div>
+        <div class="form-group">
+          <input id="loginPassword" type="password" placeholder="Password" required>
+        </div>
+        <button type="submit" class="btn-login">Login</button>
+      </form>
+      
+      <div class="divider">
+        <span>or</span>
+      </div>
+      
+      <div class="social-login">
+        <button class="btn-social btn-facebook" onclick="alert('Facebook login coming soon!')">
+          <span>f</span> Sign in with Facebook
+        </button>
+        <button class="btn-social btn-google" onclick="alert('Google login coming soon!')">
+          <span>G</span> Sign in with Google
+        </button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <p>New customer? <a href="#" onclick="closeLoginModal(); openSignupModal();">Create your account</a></p>
+      <p><a href="#">Forgot your password?</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- Signup Modal -->
+<div id="signupModal" class="modal" onclick="if(event.target === this) closeSignupModal();">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeSignupModal()">×</button>
+    <div class="modal-header">
+      <h2>Sign Up</h2>
+      <p>Create your account to get started</p>
+    </div>
+    <div class="modal-body">
+      <form onsubmit="signup(event)">
+        <div class="form-group">
+          <input id="signupName" type="text" placeholder="Full Name" required>
+        </div>
+        <div class="form-group">
+          <input id="signupEmail" type="email" placeholder="Email Address" required>
+        </div>
+        <div class="form-group">
+          <input id="signupPassword" type="password" placeholder="Password" required>
+        </div>
+        
+        <div class="policy-check">
+          <label>
+            <input type="checkbox" required>
+            I have read and agree to TechAssist's <a href="#" target="_blank">Order Verification & Fraud Prevention Policy</a>
+          </label>
+        </div>
+        
+        <button type="submit" class="btn-login">Sign Up</button>
+      </form>
+      
+      <div class="divider">
+        <span>or</span>
+      </div>
+      
+      <div class="social-login">
+        <button class="btn-social btn-facebook" onclick="alert('Facebook signup coming soon!')">
+          <span>f</span> Sign up with Facebook
+        </button>
+        <button class="btn-social btn-google" onclick="alert('Google signup coming soon!')">
+          <span>G</span> Sign up with Google
+        </button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <p>Already have an account? <a href="#" onclick="closeSignupModal(); openLoginModal();">Login here</a></p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/products.js"></script>
+<script>
+  // Render sections
+  renderSection('Desktops', 'desktops-list');
+  renderSection('Laptops', 'laptops-list');
+
+  // Auth and top icons
+  const user = currentUser();
+  const topIcons = document.querySelector('.top-icons');
+  if (user) {
+    topIcons.innerHTML = `<span>${user.name}</span> <span onclick="logout()" style="cursor:pointer">Logout</span> <span onclick="location.href='cart.html';" style="cursor:pointer">🛒 <small id="cart-count">0</small></span>`;
+  } else {
+    topIcons.innerHTML = `<span onclick="openLoginModal()" style="cursor:pointer">Login</span> / <span onclick="openSignupModal()" style="cursor:pointer">Sign up</span> <span onclick="location.href='cart.html';" style="cursor:pointer">🛒 <small id="cart-count">0</small></span>`;
+  }
+  updateCartCount();
+
+  function openLoginModal() { 
+    document.getElementById('loginModal').style.display = 'block'; 
+  }
+  
+  function closeLoginModal() { 
+    document.getElementById('loginModal').style.display = 'none'; 
+  }
+  
+  function openSignupModal() { 
+    document.getElementById('signupModal').style.display = 'block'; 
+  }
+  
+  function closeSignupModal() { 
+    document.getElementById('signupModal').style.display = 'none'; 
+  }
+
+  // Search
+  function searchProducts(event) {
+    event.preventDefault();
+    const query = document.getElementById('searchInput').value;
+    location.href = `products.html?search=${query}`;
+  }
+</script>
+</body>
+</html>
